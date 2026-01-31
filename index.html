@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DemonX Gerador</title>
+
+<style>
+:root{
+  --red:#ff0000;
+  --black:#050505;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#120000,var(--black));
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+  overflow:hidden;
+}
+
+/* PARTICULAS */
+canvas{position:fixed;top:0;left:0;z-index:-1}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.card{
+  width:95%;
+  max-width:420px;
+  background:rgba(5,5,5,.92);
+  border:1px solid var(--red);
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 0 25px var(--red),0 0 80px rgba(255,0,0,.25);
+}
+
+h1{
+  text-align:center;
+  margin:0 0 6px;
+  color:var(--red);
+  text-shadow:0 0 12px var(--red),0 0 35px rgba(255,0,0,.8);
+}
+.subtitle{
+  text-align:center;
+  font-size:12px;
+  opacity:.8;
+}
+
+.section{
+  margin-top:16px;
+  padding:14px;
+  border-radius:14px;
+  background:#080808;
+  border:1px solid #220000;
+}
+
+label{font-size:13px;opacity:.9}
+input,select{
+  width:100%;
+  margin-top:6px;
+  margin-bottom:12px;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid #330000;
+  background:#050505;
+  color:#fff;
+}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+
+.btn{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(135deg,#ff0000,#aa0000);
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  text-shadow:0 0 8px #ff0000;
+  box-shadow:0 0 18px rgba(255,0,0,.8);
+}
+.btn:active{transform:scale(.97)}
+
+.result{
+  margin-top:12px;
+  background:#050505;
+  border:1px dashed var(--red);
+  border-radius:10px;
+  padding:10px;
+  font-family:monospace;
+  font-size:13px;
+  box-shadow:inset 0 0 12px rgba(255,0,0,.3);
+}
+
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.links a{text-decoration:none}
+
+footer{text-align:center;font-size:11px;opacity:.6;margin-top:14px}
+</style>
+</head>
+
+<body>
+<canvas id="bg"></canvas>
+
+<audio id="click" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+<div class="container">
+  <div class="card">
+    <h1>DEMONX GERADOR</h1>
+    <div class="subtitle">Sensibilidades infinitas • Tema demoníaco</div>
+
+    <div class="section">
+      <label>Modelo do celular</label>
+      <input id="modelo" placeholder="Ex: Redmi Note 12" />
+
+      <label>DPI</label>
+      <input id="dpi" type="number" value="420" />
+
+      <button class="btn" onclick="gerar()">GERAR SENSI</button>
+
+      <div class="result" id="res">Aguardando geração...</div>
+    </div>
+
+    <div class="links">
+      <a href="https://www.tiktok.com/@demonxrlq" target="_blank"><button class="btn">TikTok</button></a>
+      <a href="https://discord.gg/FaHAPZ85Ky" target="_blank"><button class="btn">Discord</button></a>
+    </div>
+
+    <footer>© DemonX</footer>
+  </div>
+</div>
+
+<script>
+/* SOM */
+function play(){document.getElementById('click').currentTime=0;document.getElementById('click').play()}
+
+/* GERADOR */
+function rand(min,max){return (Math.random()*(max-min)+min).toFixed(1)}
+function gerar(){
+  play()
+  const m=document.getElementById('modelo').value||'Desconhecido'
+  const dpi=document.getElementById('dpi').value
+  document.getElementById('res').innerText=
+  `MODELO: ${m}\nDPI: ${dpi}\n\nGeral: ${rand(80,200)}\nRed Dot: ${rand(80,200)}\nMira 2x: ${rand(80,200)}\nMira 4x: ${rand(80,200)}\nAWM: ${rand(80,200)}\nOlhadinha: ${rand(80,200)}`
+}
+
+/* PARTICULAS */
+const c=document.getElementById('bg'),x=c.getContext('2d')
+let w,h;function r(){w=c.width=innerWidth;h=c.height=innerHeight}r();onresize=r
+const p=[...Array(80)].map(()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*1.2+0.3}))
+function a(){x.clearRect(0,0,w,h);p.forEach(e=>{e.y+=e.v;if(e.y>h)e.y=0;x.fillStyle='rgba(255,0,0,.7)';x.fillRect(e.x,e.y,2,2)});requestAnimationFrame(a)}a()
+</script>
+</body>
+</html>
